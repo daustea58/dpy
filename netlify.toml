@@ -1,0 +1,55 @@
+# Netlify Configuration for DPO Website
+
+[build]
+  # Build directory
+  base = "frontend"
+  
+  # Build command
+  command = "yarn build"
+  
+  # Publish directory (output)
+  publish = "build"
+
+[build.environment]
+  # Node version
+  NODE_VERSION = "20"
+  
+  # Yarn version
+  YARN_VERSION = "1.22.22"
+
+# SPA Redirect - untuk React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers untuk security dan performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache images
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
